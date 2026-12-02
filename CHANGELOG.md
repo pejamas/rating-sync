@@ -35,6 +35,11 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 
 ## [Unreleased]
 
+- Added Simplified Chinese localization. The configuration page, scan reports and history views are translated at render time; the plugin name, description, dashboard page title and scheduled task text follow the server UI culture.
+- Nothing on disk changes language: scan history, reports and scan details stay in canonical English and are translated for display only.
+- Delete-scan results now carry a language-neutral `Code`, so older clients keep working while newer clients translate the message.
+- `tools/i18n-check.js` fails CI when a locale table drifts out of sync or a string in `configPage.html` is left untranslated.
+
 ## [1.0.5] - 2026-07-18
 
 - Improvement: Safer Run UX — selected-scan queue failures no longer fall back to a full library scan; targeted series/library scans respect Update Movies/Series/Episodes; IMDb-fallback-only starts are allowed; listeners bind once; cancel/resume status is more accurate.

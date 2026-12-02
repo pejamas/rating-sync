@@ -22,5 +22,6 @@ Validation performed without modifying the live Emby library:
 - Browser fixture checks and local preview generation.
 
 UI preview (sample data only): python tools/preview.py
+Pass a locale to check a translation, e.g. python tools/preview.py zh-CN (default en-US).
 Serve preview/ locally; add ?test=ordering to run live-update browser checks.
 Rollback: stop Emby, restore the previous DLL, restart. New history fields are additive.

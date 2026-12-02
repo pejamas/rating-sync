@@ -29,3 +29,4 @@ jobs:
           & ./tests/bin/Release/net462/RatingSync.Tests.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check Configuration/configPage.js
+          node tools/i18n-check.js
