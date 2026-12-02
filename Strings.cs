@@ -12,6 +12,10 @@ namespace RatingSync
     /// task name/description, and the dashboard page title. Everything inside the
     /// configuration page is localized in Configuration/configPage.js.
     ///
+    /// Language follows the server UI culture, which is a process-wide setting:
+    /// Emby caches plugin metadata at startup, so changing the language needs a
+    /// server restart. Per-user languages are not available here.
+    ///
     /// Scan detail strings (see RatingRefreshTask) are intentionally left in
     /// English: they are persisted in scan_history.json and matched with indexOf
     /// by the report / missing-data filters, so they act as canonical codes. The
@@ -37,14 +41,18 @@ namespace RatingSync
             { "task.description", "Updates community ratings from IMDb and critic ratings from Rotten Tomatoes" }
         };
 
-        /// <summary>Chinese when the server UI culture is Chinese, English otherwise.</summary>
-        public static bool IsChinese
+        /// <summary>
+        /// True for Simplified Chinese cultures only. Traditional Chinese
+        /// (zh-Hant / zh-TW / zh-HK / zh-MO) falls back to English instead of
+        /// being shown Simplified text.
+        /// </summary>
+        public static bool IsSimplifiedChinese
         {
             get
             {
                 try
                 {
-                    return string.Equals(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName, "zh", StringComparison.OrdinalIgnoreCase);
+                    return IsSimplifiedChineseCulture(CultureInfo.CurrentUICulture);
                 }
                 catch
                 {
@@ -53,10 +61,22 @@ namespace RatingSync
             }
         }
 
+        private static bool IsSimplifiedChineseCulture(CultureInfo culture)
+        {
+            var name = culture?.Name;
+            if (string.IsNullOrEmpty(name)) return false;
+            if (!name.StartsWith("zh", StringComparison.OrdinalIgnoreCase)) return false;
+
+            return !(name.StartsWith("zh-Hant", StringComparison.OrdinalIgnoreCase)
+                || name.StartsWith("zh-TW", StringComparison.OrdinalIgnoreCase)
+                || name.StartsWith("zh-HK", StringComparison.OrdinalIgnoreCase)
+                || name.StartsWith("zh-MO", StringComparison.OrdinalIgnoreCase));
+        }
+
         public static string T(string key)
         {
             string value;
-            var table = IsChinese ? Zh : En;
+            var table = IsSimplifiedChinese ? Zh : En;
             if (table.TryGetValue(key, out value))
                 return value;
             if (En.TryGetValue(key, out value))

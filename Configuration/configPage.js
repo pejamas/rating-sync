@@ -16,21 +16,12 @@ function (BaseView, loading, toast) {
             'api.usageToday': 'API usage — today (resets 00:00 UTC)',
             'api.usage': 'API usage (resets 00:00 UTC)',
             'toast.missingSessionId': 'Missing SessionId',
-            'toast.deleteConfirm': 'Delete this scan? This cannot be undone.',
             'toast.scanDeleted': 'Scan deleted',
             'toast.deleteFailed': 'Failed to delete scan',
-            'toast.configLoad': 'Error loading configuration',
-            'toast.configSave': 'Error saving configuration',
             'toast.saved': 'Settings saved successfully!',
             'toast.noKeys': 'Configure an OMDb/MDBList key or enable IMDb ratings fallback in Settings.',
             'toast.noItemTypes': 'Please enable at least one item type in Settings.',
-            'toast.alreadyRunning': 'A rating sync is already running.',
-            'toast.taskNotFound': 'Task not found - restart Emby Server',
-            'toast.failedStart': 'Failed to start task: {err}',
-            'toast.failedQueueSelected': 'Failed to queue selected items. Full library scan was not started.',
             'toast.selectItemFirst': 'Select an item first.',
-            'toast.unsupportedType': 'Unsupported item type: {type}',
-            'toast.failedQueueOne': 'Failed to queue selected item: {err}',
             'toast.reportUnavailable': 'Report not available for this scan',
             'toast.downloadFailed': 'Failed to download report',
             'toast.noReportToCopy': 'No report to copy',
@@ -57,16 +48,8 @@ function (BaseView, loading, toast) {
             'list.noFailures': 'No failures',
             'list.showingLatest': 'Showing latest {shown} of {total}',
             'progress.smartSkipped': 'Smart-skipped {n} item(s) before this scan',
-            'progress.elapsed': 'Elapsed: {time}',
-            'ui.runningCount': 'Running ({done}/{total})',
             'ui.starting': 'Starting...',
-            'ui.alreadyRunning': 'Already running',
-            'ui.failedToStart': 'Failed to start',
-            'ui.taskNotFound': 'Task not found',
             'ui.queuingSelected': 'Queuing selected items...',
-            'ui.queuingSelectedOne': 'Queuing selected item...',
-            'ui.queueFailed': 'Queue failed',
-            'ui.queueFailedOne': 'Failed to queue',
             'ui.unsupportedType': 'Unsupported item type',
             'ui.cancelledWith': 'Cancelled — {n} updated',
             'ui.completedWith': 'Completed! {n} updated',
@@ -80,17 +63,9 @@ function (BaseView, loading, toast) {
             'ui.lastRunCancelled': 'Last run cancelled: {status}',
             'ui.runSummary': '{u} updated, {s} skipped',
             'ui.inProgress': 'In progress',
-            'ui.inProgressDots': 'In progress...',
             'history.loading': 'Loading scan history...',
             'history.empty': 'No scan history yet. Run a scan to see history here.',
             'history.error': 'Error loading scan history.',
-            'history.total': 'Total: ',
-            'history.updated': 'Updated: ',
-            'history.skipped': 'Skipped: ',
-            'history.errors': 'Errors: ',
-            'history.delete': 'Delete',
-            'history.viewReport': 'View report',
-            'history.cancelledSuffix': ' (Cancelled)',
             'report.title': 'Scan Report',
             'report.titleWithDate': 'Scan Report — {date}',
             'report.loading': 'Loading scan report...',
@@ -98,6 +73,7 @@ function (BaseView, loading, toast) {
             'report.legacy': '<strong>Legacy scan:</strong> this scan ran before detailed reports were enabled, so only limited info may be available.',
             'report.searchPlaceholder': 'Search (name or details)…',
             'report.perPage': '{n} / page',
+            'report.tabCount': ' ({n})',
             'report.downloadJson': 'Download JSON',
             'report.overview': 'Overview',
             'report.updated': 'Updated',
@@ -134,6 +110,10 @@ function (BaseView, loading, toast) {
             'copy.finished': 'Finished: ',
             'copy.total': 'Total: ',
             'copy.processed': 'Processed: ',
+            'copy.updated': 'Updated: {n}',
+            'copy.skipped': 'Skipped: {n}',
+            'copy.errors': 'Errors: {n}',
+            'copy.listTitle': '{title}:',
             'missing.searching': 'Searching for items with missing data...',
             'missing.none': 'No items found with missing data. Great job!',
             'missing.error': 'Error searching for missing data.',
@@ -180,14 +160,14 @@ function (BaseView, loading, toast) {
             'history.stopped': 'Stopped',
             'history.needsAttention': 'Needs attention',
             'history.complete': 'Complete',
-            'history.updatedUnit': 'updated',
-            'history.errorsUnit': 'errors',
+            'history.updatedCount': '{n} updated',
+            'history.errorsCount': '{n} errors',
             'history.noChanges': 'No changes',
             'history.ratingScan': 'Rating scan',
             'scope.entireLibrary': 'Entire library',
             'scope.selectedItems': 'Selected items ({n})',
-            'history.processedUnit': 'processed',
-            'history.skippedUnit': 'skipped',
+            'history.processedCount': '{n} processed',
+            'history.skippedCount': '{n} skipped',
             'history.view': 'View',
             'history.started': 'Started',
             'history.result': 'Result',
@@ -209,21 +189,12 @@ function (BaseView, loading, toast) {
             'api.usageToday': 'API 用量 — 今天（UTC 00:00 重置）',
             'api.usage': 'API 用量（UTC 00:00 重置）',
             'toast.missingSessionId': '缺少 SessionId',
-            'toast.deleteConfirm': '确定删除这条扫描记录？此操作不可撤销。',
             'toast.scanDeleted': '扫描记录已删除',
             'toast.deleteFailed': '删除扫描记录失败',
-            'toast.configLoad': '加载配置失败',
-            'toast.configSave': '保存配置失败',
             'toast.saved': '设置已保存！',
             'toast.noKeys': '请先在设置中填写 OMDb / MDBList 密钥，或启用 IMDb 评分回退。',
             'toast.noItemTypes': '请先在设置中至少启用一种项目类型。',
-            'toast.alreadyRunning': '已有评分同步任务在运行。',
-            'toast.taskNotFound': '未找到任务 - 请重启 Emby 服务器',
-            'toast.failedStart': '启动任务失败：{err}',
-            'toast.failedQueueSelected': '所选项目加入队列失败，未启动全库扫描。',
             'toast.selectItemFirst': '请先选择一个项目。',
-            'toast.unsupportedType': '不支持的项目类型：{type}',
-            'toast.failedQueueOne': '所选项目加入队列失败：{err}',
             'toast.reportUnavailable': '本次扫描没有可用报告',
             'toast.downloadFailed': '下载报告失败',
             'toast.noReportToCopy': '没有可复制的报告',
@@ -250,16 +221,8 @@ function (BaseView, loading, toast) {
             'list.noFailures': '无失败项',
             'list.showingLatest': '仅显示最近 {shown} 条，共 {total} 条',
             'progress.smartSkipped': '本次扫描前已智能跳过 {n} 个项目',
-            'progress.elapsed': '已用时：{time}',
-            'ui.runningCount': '运行中（{done}/{total}）',
             'ui.starting': '正在启动…',
-            'ui.alreadyRunning': '已在运行',
-            'ui.failedToStart': '启动失败',
-            'ui.taskNotFound': '未找到任务',
             'ui.queuingSelected': '正在加入所选项目…',
-            'ui.queuingSelectedOne': '正在加入所选项目…',
-            'ui.queueFailed': '加入队列失败',
-            'ui.queueFailedOne': '加入队列失败',
             'ui.unsupportedType': '不支持的项目类型',
             'ui.cancelledWith': '已取消 — 更新 {n} 项',
             'ui.completedWith': '已完成！更新 {n} 项',
@@ -273,17 +236,9 @@ function (BaseView, loading, toast) {
             'ui.lastRunCancelled': '上次运行已取消：{status}',
             'ui.runSummary': '更新 {u} 项，跳过 {s} 项',
             'ui.inProgress': '进行中',
-            'ui.inProgressDots': '进行中…',
             'history.loading': '正在加载扫描历史…',
             'history.empty': '暂无扫描历史。运行一次扫描后即可在此查看。',
             'history.error': '加载扫描历史失败。',
-            'history.total': '总计：',
-            'history.updated': '已更新：',
-            'history.skipped': '已跳过：',
-            'history.errors': '错误：',
-            'history.delete': '删除',
-            'history.viewReport': '查看报告',
-            'history.cancelledSuffix': '（已取消）',
             'report.title': '扫描报告',
             'report.titleWithDate': '扫描报告 — {date}',
             'report.loading': '正在加载扫描报告…',
@@ -291,6 +246,7 @@ function (BaseView, loading, toast) {
             'report.legacy': '<strong>历史扫描：</strong>该次扫描早于详细报告功能上线，可能只有有限信息。',
             'report.searchPlaceholder': '搜索（名称或明细）…',
             'report.perPage': '每页 {n} 条',
+            'report.tabCount': '（{n}）',
             'report.downloadJson': '下载 JSON',
             'report.overview': '概览',
             'report.updated': '已更新',
@@ -327,6 +283,10 @@ function (BaseView, loading, toast) {
             'copy.finished': '结束：',
             'copy.total': '总计：',
             'copy.processed': '已处理：',
+            'copy.updated': '已更新：{n}',
+            'copy.skipped': '已跳过：{n}',
+            'copy.errors': '错误：{n}',
+            'copy.listTitle': '{title}：',
             'missing.searching': '正在搜索数据缺失的项目…',
             'missing.none': '没有发现数据缺失的项目，很完美！',
             'missing.error': '搜索缺失数据失败。',
@@ -373,14 +333,14 @@ function (BaseView, loading, toast) {
             'history.stopped': '已停止',
             'history.needsAttention': '需处理',
             'history.complete': '已完成',
-            'history.updatedUnit': '项更新',
-            'history.errorsUnit': '项错误',
+            'history.updatedCount': '更新 {n} 项',
+            'history.errorsCount': '错误 {n} 项',
             'history.noChanges': '无变更',
             'history.ratingScan': '评分扫描',
             'scope.entireLibrary': '整个媒体库',
             'scope.selectedItems': '所选项目（{n}）',
-            'history.processedUnit': '项已处理',
-            'history.skippedUnit': '项已跳过',
+            'history.processedCount': '已处理 {n} 项',
+            'history.skippedCount': '跳过 {n} 项',
             'history.view': '查看',
             'history.started': '开始时间',
             'history.result': '结果',
@@ -617,7 +577,8 @@ function (BaseView, loading, toast) {
         ['Rotten Tomatoes', '烂番茄'],
         ['Downloading ', '正在下载 '],
         [' (none)', '（无）'],
-        [' none ', ' 无 '],
+        [' none ', ' 无评分 '],
+        ['Queued', '已加入队列'],
         ['...', '…']
     ];
 
@@ -631,6 +592,14 @@ function (BaseView, loading, toast) {
         failed: 'del.failed'
     };
 
+    // Simplified Chinese only: Traditional locales (zh-TW / zh-HK / zh-MO,
+    // zh-Hant) keep the English UI rather than showing Simplified text.
+    function isSimplifiedChinese(tag) {
+        var s = String(tag || '').toLowerCase();
+        if (s.indexOf('zh') !== 0) return false;
+        return !/^zh-(hant|tw|hk|mo)/.test(s);
+    }
+
     function detectLang() {
         if (_lang) return _lang;
         var raw = '';
@@ -642,7 +611,10 @@ function (BaseView, loading, toast) {
         if (!raw) {
             try { raw = navigator.language || (navigator.languages && navigator.languages[0]) || ''; } catch (e) { raw = ''; }
         }
-        _lang = /^zh/i.test(String(raw)) ? LOCALE_ZH : LOCALE_EN;
+        if (!raw) {
+            try { raw = document.documentElement.getAttribute('lang') || ''; } catch (e) { raw = ''; }
+        }
+        _lang = isSimplifiedChinese(raw) ? LOCALE_ZH : LOCALE_EN;
         return _lang;
     }
 
@@ -705,22 +677,19 @@ function (BaseView, loading, toast) {
                 if (!key) return;
                 var zh = STATIC_ZH[key];
                 if (zh === undefined) return;
-                n.nodeValue = raw.replace(key, zh);
+                n.nodeValue = raw.replace(key, function () { return zh; });
             });
-            Array.prototype.forEach.call(root.querySelectorAll('[placeholder]'), function (el) {
-                var v = el.getAttribute('placeholder');
-                var zh = STATIC_ZH[v];
-                if (zh !== undefined) el.setAttribute('placeholder', zh);
-            });
-            Array.prototype.forEach.call(root.querySelectorAll('[data-title]'), function (el) {
-                var v = el.getAttribute('data-title');
-                var zh = STATIC_ZH[v];
-                if (zh !== undefined) el.setAttribute('data-title', zh);
-            });
-            Array.prototype.forEach.call(root.querySelectorAll('[aria-label]'), function (el) {
-                var v = el.getAttribute('aria-label');
-                var zh = STATIC_ZH[v];
-                if (zh !== undefined) el.setAttribute('aria-label', zh);
+            // The view element itself carries data-title, and querySelectorAll
+            // only walks descendants, so include the root in the scan.
+            var attrEls = [root].concat(Array.prototype.slice.call(
+                root.querySelectorAll('[placeholder],[data-title],[aria-label]')));
+            attrEls.forEach(function (el) {
+                ['placeholder', 'data-title', 'aria-label'].forEach(function (attr) {
+                    var v = el.getAttribute(attr);
+                    if (v === null) return;
+                    var zh = STATIC_ZH[v];
+                    if (zh !== undefined) el.setAttribute(attr, zh);
+                });
             });
         } catch (e) {
             console.error('i18n: translateDom failed', e);
@@ -802,7 +771,7 @@ function (BaseView, loading, toast) {
             if (today && /^\d{4}-\d{2}-\d{2}$/.test(today)) {
                 try {
                     var d = new Date(today + 'T00:00:00');
-                    todayLabel = d.toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+                    todayLabel = d.toLocaleDateString(detectLang(), { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
                 } catch (e) {
                     todayLabel = today;
                 }
@@ -1304,7 +1273,7 @@ function (BaseView, loading, toast) {
         formatTime(date) {
             if (!date) return '--:--:--';
             var d = new Date(date);
-            return d.toLocaleTimeString();
+            return d.toLocaleTimeString(detectLang());
         }
 
         formatElapsed(ms) {
@@ -1505,7 +1474,8 @@ function (BaseView, loading, toast) {
             var currentItemBox = view.querySelector('#currentItemBox');
             var currentItemEl = view.querySelector('#currentItem');
             if (currentItem && isRunning) {
-                currentItemEl.textContent = currentItem;
+                // Backend status text ("Queued ...", "Preparing ...") is English.
+                currentItemEl.textContent = localizeDetail(currentItem);
                 currentItemBox.classList.remove('hide');
             } else {
                 currentItemBox.classList.add('hide');
@@ -2074,9 +2044,9 @@ function (BaseView, loading, toast) {
                     var start = new Date(session.StartTime);
                     var duration = session.EndTime ? self.formatElapsed(new Date(session.EndTime)-start) : t('history.running');
                     var outcome = session.WasCancelled ? t('history.stopped') : session.ErrorItems ? t('history.needsAttention') : !session.EndTime ? t('history.running') : t('history.complete');
-                    var changes = session.UpdatedItems ? session.UpdatedItems + ' ' + t('history.updatedUnit') : t('history.noChanges');
-                    if (session.ErrorItems) changes += ' · ' + session.ErrorItems + ' ' + t('history.errorsUnit');
-                    html += '<tr class="sessionCard" data-index="'+idx+'" tabindex="0"><td>'+self.escapeHtml(self.formatDateTime(start))+'<small>'+self.escapeHtml(scopeLabel(session.Scope))+'</small></td><td class="outcome-'+(session.ErrorItems ? 'error' : !session.EndTime ? 'running' : session.WasCancelled ? 'stopped' : 'complete')+'">'+outcome+'</td><td>'+changes+'<small>'+session.ProcessedItems+' '+t('history.processedUnit')+(session.SkippedItems ? ' · '+session.SkippedItems+' '+t('history.skippedUnit') : '')+'</small></td><td>'+duration+'</td><td><button type="button">' + t('history.view') + '</button></td></tr>';
+                    var changes = session.UpdatedItems ? t('history.updatedCount', { n: session.UpdatedItems }) : t('history.noChanges');
+                    if (session.ErrorItems) changes += ' · ' + t('history.errorsCount', { n: session.ErrorItems });
+                    html += '<tr class="sessionCard" data-index="'+idx+'" tabindex="0"><td>'+self.escapeHtml(self.formatDateTime(start))+'<small>'+self.escapeHtml(scopeLabel(session.Scope))+'</small></td><td class="outcome-'+(session.ErrorItems ? 'error' : !session.EndTime ? 'running' : session.WasCancelled ? 'stopped' : 'complete')+'">'+outcome+'</td><td>'+changes+'<small>'+t('history.processedCount', { n: session.ProcessedItems })+(session.SkippedItems ? ' · '+t('history.skippedCount', { n: session.SkippedItems }) : '')+'</small></td><td>'+duration+'</td><td><button type="button">' + t('history.view') + '</button></td></tr>';
                 });
                 html += '</tbody></table>';
                 if (!matches) html = '<p class="emptyText">' + t('history.noMatch') + '</p>';
@@ -2342,7 +2312,7 @@ function (BaseView, loading, toast) {
         renderReportTabs(activeTab, updatedCount, skippedCount, errorCount) {
             var tab = function(id, label, count) {
                 var cls = 'reportSmallBtn' + (activeTab === id ? ' ui-btn-active' : '');
-                var countText = (count === '' || count === null || typeof count === 'undefined') ? '' : (' (' + count + ')');
+                var countText = (count === '' || count === null || typeof count === 'undefined') ? '' : t('report.tabCount', { n: count });
                 return '<button type="button" class="' + cls + '" data-report-tab="' + id + '">' + label + countText + '</button>';
             };
 
@@ -2422,7 +2392,7 @@ function (BaseView, loading, toast) {
                 var d = e && e.detail ? e.detail : '';
                 var hasImdb = d.indexOf('IMDb community') >= 0 || d.indexOf('IMDb:') >= 0;
                 var hasRt = d.indexOf('RT critic') >= 0 || d.indexOf('RT:') >= 0;
-                var type = hasImdb && hasRt ? 'IMDb + RT' : (hasImdb ? t('report.typeImdb') : (hasRt ? t('report.typeRt') : t('report.typeOther')));
+                var type = hasImdb && hasRt ? t('report.typeBoth') : (hasImdb ? t('report.typeImdb') : (hasRt ? t('report.typeRt') : t('report.typeOther')));
                 inc(updatedByType, type);
 
                 var src = self.extractSourceLabel(d);
@@ -2534,7 +2504,11 @@ function (BaseView, loading, toast) {
             return (entries || []).filter(function(e) {
                 var name = (e && (e.Name || e.name) ? String(e.Name || e.name) : '').toLowerCase();
                 var detail = (e && (e.Detail || e.detail) ? String(e.Detail || e.detail) : '').toLowerCase();
-                return name.indexOf(ft) >= 0 || detail.indexOf(ft) >= 0;
+                // Details are stored in English and translated at render time, so
+                // match the raw text and what the user actually sees.
+                return name.indexOf(ft) >= 0
+                    || detail.indexOf(ft) >= 0
+                    || localizeDetail(detail).toLowerCase().indexOf(ft) >= 0;
             });
         }
 
@@ -2575,13 +2549,13 @@ function (BaseView, loading, toast) {
             if (endDate) lines.push(t('copy.finished') + this.formatDateTime(endDate));
             lines.push(t('copy.total') + (src.TotalItems || 0));
             lines.push(t('copy.processed') + ((typeof src.ProcessedItems === 'number') ? src.ProcessedItems : (src.TotalItems || 0)));
-            lines.push(t('report.updated') + ': ' + (src.UpdatedItems || 0));
-            lines.push(t('report.skipped') + ': ' + (src.SkippedItems || 0));
-            lines.push(t('report.errors') + ': ' + (src.ErrorItems || 0));
+            lines.push(t('copy.updated', { n: src.UpdatedItems || 0 }));
+            lines.push(t('copy.skipped', { n: src.SkippedItems || 0 }));
+            lines.push(t('copy.errors', { n: src.ErrorItems || 0 }));
             lines.push('');
 
             var addList = function(title, list) {
-                lines.push(title + ':');
+                lines.push(t('copy.listTitle', { title: title }));
                 (list || []).forEach(function(e) {
                     var name = e && (e.Name || e.name) ? (e.Name || e.name) : '';
                     var detail = e && (e.Detail || e.detail) ? (e.Detail || e.detail) : '';
@@ -2853,7 +2827,8 @@ function (BaseView, loading, toast) {
 
         formatDateTime(date) {
             if (!date) return '—';
-            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            var locale = detectLang();
+            return date.toLocaleDateString(locale) + ' ' + date.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
         }
 
         onPause() {

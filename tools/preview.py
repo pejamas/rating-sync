@@ -1,6 +1,7 @@
 from pathlib import Path
-import json
+import sys
 root=Path(__file__).resolve().parent.parent
+lang=sys.argv[1] if len(sys.argv)>1 else 'en-US'
 html=(root/'Configuration/configPage.html').read_text(encoding='utf-8')
 js=(root/'Configuration/configPage.js').read_text(encoding='utf-8')
 base="""<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rating Sync preview</title><style>body{background:#1c1d20;color:#eee;font-family:Arial;margin:40px auto;padding:0 24px;max-width:900px}button,select,input{font:inherit;padding:10px}button,a,summary{cursor:pointer}a{text-decoration:none}.hide{display:none!important}.inputContainer,.selectContainer{display:flex;flex-direction:column;gap:8px}h2{margin-top:0}.resultColumns{font-size:11px;color:#888}.verticalSection{margin-bottom:32px}</style>"""
@@ -11,5 +12,8 @@ window.define=(deps,factory)=>{const Base=class{constructor(view){this.view=view
 </script>"""
 end="""<script>var view=document.querySelector('.view');var page=new Page(view);page.onResume({});page.updateProgressUI(view,demo,false);document.querySelector('#progressSection').classList.remove('hide');page.setStatus(view,'completed','Complete · 2 updated');</script></html>"""
 out=root/'preview';out.mkdir(exist_ok=True)
+# getCurrentLocale drives the UI language; override the stub with the CLI value
+# so the preview can be generated for any locale (e.g. `preview.py zh-CN`).
+fixture=fixture.replace("getUrl:(p,q)=>p,", "getUrl:(p,q)=>p,getCurrentLocale:()=>'%s'," % lang)
 (out/'index.html').write_text(base+html+fixture+'<script>'+js+'</script>'+end+'<script>'+(root/'tools/ui-tests.js').read_text(encoding='utf-8')+'</script>',encoding='utf-8')
 print(out/'index.html')
