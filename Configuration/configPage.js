@@ -15,6 +15,7 @@ function (BaseView, loading, toast) {
             'api.usageOn': 'API usage — {date} (resets 00:00 UTC)',
             'api.usageToday': 'API usage — today (resets 00:00 UTC)',
             'api.usage': 'API usage (resets 00:00 UTC)',
+            'api.notConfigured': 'not configured',
             'toast.missingSessionId': 'Missing SessionId',
             'toast.scanDeleted': 'Scan deleted',
             'toast.deleteFailed': 'Failed to delete scan',
@@ -188,6 +189,7 @@ function (BaseView, loading, toast) {
             'api.usageOn': 'API 用量 — {date}（UTC 00:00 重置）',
             'api.usageToday': 'API 用量 — 今天（UTC 00:00 重置）',
             'api.usage': 'API 用量（UTC 00:00 重置）',
+            'api.notConfigured': '未配置',
             'toast.missingSessionId': '缺少 SessionId',
             'toast.scanDeleted': '扫描记录已删除',
             'toast.deleteFailed': '删除扫描记录失败',
@@ -778,12 +780,12 @@ function (BaseView, loading, toast) {
             } else if (today) {
                 todayLabel = today;
             }
-            var omdbText = 'OMDb: —';
+            var omdbText = 'OMDb: ' + t('api.notConfigured');
             if (data.OmdbHasKey) {
                 omdbText = 'OMDb: ' + (data.OmdbUsed || 0) + (data.OmdbRateLimitEnabled && data.OmdbLimit ? ('/' + data.OmdbLimit) : '');
             }
 
-            var mdbText = 'MDBList: —';
+            var mdbText = 'MDBList: ' + t('api.notConfigured');
             if (data.MdbListHasKey) {
                 mdbText = 'MDBList: ' + (data.MdbListUsed || 0) + (data.MdbListRateLimitEnabled && data.MdbListLimit ? ('/' + data.MdbListLimit) : '');
             }
